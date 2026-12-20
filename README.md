@@ -124,8 +124,8 @@ Stackup: JLC04161H-7628, ~1.6 mm, 0.21 mm prepreg between outer and inner layers
 
 **Key layout decisions**
 - Followed the TI EVM placement: input caps at the VIN/PGND corner, inductor next to the SW pins, output caps in a row to J2.
-- **Smallest possible input loop**: 6.8 nF caps closest to the pins, then 22 µF.
-- **Small SW copper**: SW swings 12 V at 550 kHz, so its area is kept small and no signals run under SW or BOOT on any layer.
+- **Small input loop**: 6.8 nF caps closest to the pins, then 22 µF.
+- **Small SW copper**: SW swings 12 V at 550 kHz, so its area is kept small and PMBus signals are routed on L3, shielded from SW by the L2 ground plane.
 - **Wide pours, not traces**, for all high-current paths.
 - **Thermal pad with 11 vias** into the inner/bottom ground copper; tented on the bottom to prevent solder wicking.
 - **Two ground vias per capacitor ground pad**; 45 vias total, all tented.
@@ -215,7 +215,7 @@ Pass criteria: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, no oscill
 ├── hardware/
 │   └── VRM_REV1/            Altium project (.PrjPcb, .SchDoc, .PcbDoc, libraries)
 ├── fabrication/
-│   ├── VRM_Rev1_gerbers.zip Gerbers + NC drill (what was sent to JLCPCB)
+│   ├── VRM_Rev1_gerbers.zip Gerbers + NC drill (JLCPCB-ready)
 │   ├── VRM_Rev1_BOM.csv     BOM with LCSC part numbers
 │   └── VRM_Rev1_CPL.csv     Pick-and-place file
 ├── docs/
