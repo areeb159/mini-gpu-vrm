@@ -1,0 +1,54 @@
+Altium Designer Pick and Place Locations
+C:\Users\areeb\OneDrive\Desktop\VRM_Rev1\Project Outputs for VRM_Rev1\Pick Place for VRM_Rev1.csv
+
+========================================================================================================================
+File Design Information:
+
+Date:       19/12/26
+Time:       12:01
+Revision:   Not in VersionControl
+Variant:    No variations
+Units used: mm
+
+"Designator","Comment","Layer","Footprint","Center-X(mm)","Center-Y(mm)","Rotation","Description"
+"U1","TPS546D24ARVFR","TopLayer","RVF0040A","87.6000","75.2500","0","2.95-V to 16-V, stackable 40-A synchronous SWIFTâ„¢ step-down converter with pin-strapping and PMBusÂ® 40-LQFN-CLIP -40 to 150"
+"R14","0R AGND-PGND tie (place at chip pad)","TopLayer","FP-CRCW0603-C-IPC_B","85.6730","80.2000","180","RES 0 OHM JUMPER 1/10W 0603"
+"R13","0R GOSNS tie (place at output caps)","TopLayer","FP-CRCW0603-C-IPC_B","58.1000","93.3000","0","RES 0 OHM JUMPER 1/10W 0603"
+"R12","4.7k 1%","TopLayer","FP-CRCW0603-e3-IPC_A","75.8100","62.5000","90","RES Thick Film, 4.7kO, 1%, 0.1W, 100ppm/°C, 0603"
+"R11","4.7k 1%","TopLayer","FP-CRCW0603-e3-IPC_A","73.2700","62.5000","90","RES Thick Film, 4.7kO, 1%, 0.1W, 100ppm/°C, 0603"
+"R10","4.7k 1%","TopLayer","FP-CRCW0603-e3-IPC_A","70.7300","62.5000","90","RES Thick Film, 4.7kO, 1%, 0.1W, 100ppm/°C, 0603"
+"R9","10k 1%","TopLayer","RESC1609X50X30NL8T20","78.3500","62.5000","90","Chip Resistor, 10 KOhm, +/- 1%, 100 mW, -55 to 155 degC, 0603 (1608 Metric), RoHS, Tape and Reel"
+"R8","56.2k 1%","TopLayer","RESC1609X50X30NL10T20","92.4750","83.7000","0",""
+"R7","31.6k 1%","TopLayer","RESC1609X50X30LL10T20","92.9250","79.9000","180",""
+"R6","4.64k 1%","TopLayer","RESC1609X50X30ML10T20","92.4250","81.7000","180",""
+"R5","21.5k 1%","TopLayer","RESC1609X50X30ML10T20","92.8750","78.1000","180",""
+"R4","7.5k 1%","TopLayer","RESC1609X50X30LL10T20","96.5250","73.7000","180",""
+"R3","30K1 1%","TopLayer","RESC0603(1608)_N","100.0000","73.7000","0","30K1 0.1W 1% 0603 (1608 Metric)  SMD"
+"R2","10 ohm","TopLayer","FP-CRCW0603-e3-IPC_A","93.3154","71.2000","180","RES Thick Film, 10O, 1%, 0.1W, 100ppm/°C, 0603"
+"R1","0 ohm","TopLayer","FP-CRCW0603-C-IPC_B","82.8400","74.6000","180","RES 0 OHM JUMPER 1/10W 0603"
+"L1","300nH","TopLayer","COIL-SER2009-3_V","68.4400","76.6050","90","Shielded Power Inductor, 0.3 uH, +/- 20%, 0.63 mOhm, 550 MHz, 100 A, -40 to 125 degC, 3-Pin SMD, RoHS"
+"J3","PMBus","TopLayer","61300611121","72.0000","58.0000","0","THT Vertical Pin Header WR-PHD, Pitch 2.54 mm, Single Row, 6 pins"
+"J2","1V out","TopLayer","PHOE-1714955_V","51.4000","90.1000","270","PC Terminal Block, Pitch 6.35 mm, 1 x 2 Position, Height 21.5 mm, Tail Lenght 5.1 mm, RoHS, Bulk"
+"J1","12V in","TopLayer","PHOE-1714955_V","110.0000","61.0000","90","PC Terminal Block, Pitch 6.35 mm, 1 x 2 Position, Height 21.5 mm, Tail Lenght 5.1 mm, RoHS, Bulk"
+"C22","100pF 50V","TopLayer","CAPC1608X90X35NL10T15","88.8000","80.0000","0",""
+"C21","2.2uF","TopLayer","CAPC1608X90X35ML10T15","82.0000","77.1250","90",""
+"C20","4.7uF 16V","TopLayer","FP-GRM188-0_15-MFG","92.9000","75.9000","0","CAP CER 4.7UF 16V X5R 0603"
+"C19","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","58.1000","89.3750","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C18","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","61.4000","89.4000","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C17","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","64.7000","89.3750","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C16","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","68.0000","89.3750","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C15","1uF 50V","TopLayer","CAPC1608X90X35ML10T15","92.5000","73.7000","180",""
+"C14","0.1uF","TopLayer","CAPC1608X90X35ML10T15","96.3750","75.6000","180","Chip Capacitor, 0.1 uF, +/- 10%, 50 V, -55 to 125 degC, 0603 (1608 Metric), RoHS, Tape and Reel"
+"C13","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","71.3000","89.3750","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C12","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","74.6000","89.3750","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C11","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","77.8000","89.3750","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C10","100uF 6.3V","TopLayer","CAPC3216X190X55ML30T25","81.0000","89.4000","270","Chip Capacitor, 100 uF, +/- 20%, 6.3 V, -55 to 85 degC, 1206 (3216 Metric), RoHS, Tape and Reel"
+"C9","0.1uF","TopLayer","CAPC1608X90X35ML10T15","80.3000","74.6750","90","Chip Capacitor, 0.1 uF, +/- 10%, 50 V, -55 to 125 degC, 0603 (1608 Metric), RoHS, Tape and Reel"
+"C8","6.8nF 50V 0402","TopLayer","CAPC1005X55X25NL05T10","89.6600","70.8000","0",""
+"C7","6.8nF 50V","TopLayer","CAPC1608X90X35LL10T15","89.6750","68.3000","0",""
+"C6","6.8nF 50V","TopLayer","CAPC1608X90X35LL10T15","89.7000","69.6000","0",""
+"C5","22uF 25V","TopLayer","FP-GRM32-MFG","90.0000","56.5000","180","CAP CER 22UF 25V X5R 1210"
+"C4","22uF 25V","TopLayer","FP-GRM32-MFG","90.0000","59.7000","180","CAP CER 22UF 25V X5R 1210"
+"C3","22uF 25V","TopLayer","FP-GRM32-MFG","90.0000","62.9000","180","CAP CER 22UF 25V X5R 1210"
+"C2","22uF 25V","TopLayer","FP-GRM32-MFG","90.0000","66.1000","180","CAP CER 22UF 25V X5R 1210"
+"C1","100uF 25V","TopLayer","FP-FKE-MFG","99.0000","61.0000","0","CAP ALUM 100UF 20% 25V SMD"
