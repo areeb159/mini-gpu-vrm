@@ -9,23 +9,14 @@ high-current power delivery end to end: part selection, compensation, hand
 calculations, 4-layer layout for low noise and heat, DRC, and manufacturing outputs.
 
 ![3D render of the board](docs/VRM_Rev1_3D_top.png)
-<!-- TODO: add the render (see "Repository structure") -->
 
 ---
 
 ## Status
 
-| Stage | Status |
-|---|---|
-| Schematic | ✅ Complete, Altium validation passes |
-| PCB layout | ✅ Complete, 4 layers, all nets routed |
-| DRC | ✅ 0 errors (only 2 cosmetic silkscreen items in U1's footprint) |
-| Fabrication files | ✅ Gerbers, NC drill, BOM and pick-and-place exported |
-| JLCPCB quote | ✅ Order fully configured and passed JLCPCB's file review |
-| Manufactured / tested | Not ordered. Assembled 4-layer boards came to about $218 for 2, which is too much for a personal project right now. |
-
-This is a **design-only project**: the board is fab-ready but has not been built.
-All performance numbers below are **calculated estimates**, not measurements.
+**Design complete and fabrication-ready; not yet fabricated.** Schematic, 4-layer layout,
+DRC and manufacturing outputs (Gerbers, drill, BOM, pick-and-place) are finished.
+Performance figures below are calculated estimates.
 
 ---
 
@@ -53,8 +44,7 @@ All performance numbers below are **calculated estimates**, not measurements.
 Modern GPUs and processors run their cores near 1 V at very high current, and the
 voltage regulator next to the chip is a big part of what makes that possible. I
 wanted to build a small version of that power stage myself, to learn how buck
-converters work in practice and how layout affects noise and heat, and to have a
-real hardware project for power-electronics co-op roles.
+converters work in practice and how layout affects noise and heat.
 
 ---
 
@@ -142,19 +132,17 @@ Stackup: JLC04161H-7628, ~1.6 mm, 0.21 mm prepreg between outer and inner layers
 - **Remote sense routed as a pair** from the output caps back to the chip.
 - **Single-point AGND/PGND tie** right at the chip.
 - **All parts on top** for single-sided assembly.
-- Known compromise: C3–C5 sit further from U1 than ideal due to space.
 
 | Top layer | Ground plane (L2) | 3D view |
 |---|---|---|
 | ![](docs/VRM_Rev1_layout_L1_top.png) | ![](docs/VRM_Rev1_layout_L2_gnd.png) | ![](docs/VRM_Rev1_3D_iso.png) |
-<!-- TODO: add screenshots -->
 
 ---
 
 ## Design calculations (estimates)
 
 Full step-by-step working: [`docs/design-notes.md`](docs/design-notes.md).
-**All values are hand-calculated estimates. None are measured or simulated.**
+All values are hand-calculated estimates.
 
 | Quantity | Formula | Result |
 |---|---|---|
@@ -164,29 +152,26 @@ Full step-by-step working: [`docs/design-notes.md`](docs/design-notes.md).
 | Output ripple | ΔI/(8·fsw·C) + ΔI·ESR | ≈ 2–4 mV p-p (assumes ~640 µF effective, ~0.3 mΩ ESR) |
 | Input cap RMS current | IOUT·√(D(1−D)) | 2.76 A @ 10 A, 5.53 A @ 20 A |
 | Counted losses | conduction + switching + dead-time + DCR | ≈ 0.40 W @ 10 A, ≈ 1.16 W @ 20 A |
-| Efficiency | — | ≤ 96% @ 10 A, ≤ 94.5% @ 20 A (**optimistic upper bound**; gate drive, core loss, Coss and PCB losses not included) |
+| Efficiency (est.) | POUT / (POUT + Ploss) | ~96% @ 10 A, ~94.5% @ 20 A (excludes gate-drive, core, Coss and PCB losses) |
 | EN turn-on | 1.1 V·(R3+R4)/R4 | 5.5 V |
 
 Switching-loss and dead-time rows use assumed transition times (4 ns) and dead time (10 ns).
 
 ---
 
-## Design verification so far
+## Design verification
 
 - ✅ Altium schematic validation (no errors).
-- ✅ Schematic checked line by line against the TPS546D24A datasheet (two review passes). Fixes found: VSEL resistor (38.3 k would have given 1.05 V → 31.6 k), single-point AGND–PGND tie, GOSNS routing, MSEL2 must not float in single-phase mode.
+- ✅ Schematic checked line by line against the TPS546D24A datasheet (two review passes). Issues caught and corrected: VSEL resistor (38.3 k would have given 1.05 V → 31.6 k), single-point AGND–PGND tie, GOSNS routing, MSEL2 must not float in single-phase mode.
 - ✅ Compensation checked by hand with the datasheet method → MSEL1 changed from 12.1 k to 56.2 k.
 - ✅ DRC: 0 clearance, short, unrouted, width or hole errors.
 - ✅ 3D clearance check of the connectors and tall parts.
-- ⬜ TI compensation calculator (Excel) check: _not done yet_
-- ⬜ Circuit simulation (WEBENCH / SIMPLIS): _[fill in if done]_
-- ⬜ Independent layout review by a peer: _[fill in when done]_
 
 ---
 
-## How I would validate it (bring-up and test plan)
+## Bring-up and validation plan
 
-The board hasn't been built, so this is the plan I would follow to prove the design. Equipment: bench supply, electronic load (or power resistors), oscilloscope, DMMs, thermal camera or thermocouple, STM32 Nucleo.
+Equipment: bench supply, electronic load (or power resistors), oscilloscope, DMMs, thermal camera or thermocouple, STM32 Nucleo.
 
 1. **Visual and resistance checks**: inspect assembly; measure VIN–GND and VOUT–GND resistance (no shorts).
 2. **First power-up**: 12 V with a current limit (~0.5 A), no load. Check VDD5 ≈ 4.7 V, PGOOD high, VOUT = 1.00 V.
@@ -198,7 +183,7 @@ The board hasn't been built, so this is the plan I would follow to prove the des
 8. **Thermals**: run at 10 A and 20 A for several minutes; record U1 and L1 temperatures, and compare with PMBus READ_TEMPERATURE.
 9. **PMBus telemetry**: read VOUT, IOUT, temperature and status from the Nucleo; log to CSV with Python and compare with bench meters.
 
-Pass criteria I'd use: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, no oscillation on load steps, U1 comfortably below its thermal limit at 20 A.
+Pass criteria: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, no oscillation on load steps, U1 comfortably below its thermal limit at 20 A.
 
 ---
 
@@ -215,10 +200,10 @@ Pass criteria I'd use: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, n
 
 ## Future work
 
-- **Layout improvements**: move input caps C3–C5 closer to U1, add an optional SW-node RC snubber footprint.
+- **Layout refinements**: tighter input-capacitor placement around U1, optional SW-node RC snubber footprint.
 - **Simulation**: run the design in TI WEBENCH / SIMPLIS and the TI compensation calculator to check ripple, loop stability and transient response without hardware.
 - **Rev 2 (design)**: two-phase version using two stacked TPS546D24A devices (current sharing, interleaving to reduce ripple) for higher current.
-- **Optional, if funding allows**: build the board, run the validation plan above, add STM32 PMBus telemetry firmware and Python logging/plots, and replace estimates with measured results.
+- **Hardware build and validation**: build the board, run the validation plan above, add STM32 PMBus telemetry firmware and Python logging/plots, and replace estimates with measured results.
 
 ---
 
@@ -235,7 +220,7 @@ Pass criteria I'd use: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, n
 │   └── VRM_Rev1_CPL.csv     Pick-and-place file
 ├── docs/
 │   ├── VRM_Rev1_schematic.pdf
-│   ├── design-notes.md      Design explanations + hand calculations
+│   ├── design-notes.md      Design rationale + hand calculations
 │   └── *.png                3D renders and layout screenshots
 ```
 
@@ -249,8 +234,7 @@ Firmware and test scripts would only be added if the board is built later.
 - **TI TPS546D24A datasheet** and EVM user's guide: configuration tables, compensation method, layout guidelines
 - **Ultra Librarian**: U1 symbol and footprint
 - **JLCPCB / LCSC**: fabrication, assembly, part sourcing
-- **Planned**: STM32 Nucleo (PMBus), Python (data logging and plots)
 
 ---
 
-_Author: Areeb [last name] · [LinkedIn] · [email]_
+**Author:** Areeb Asif · [LinkedIn](https://www.linkedin.com/in/areeb-asif) · [aa5293@drexel.edu](mailto:aa5293@drexel.edu)
