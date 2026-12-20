@@ -20,7 +20,7 @@ placed next to the load does the final conversion. A linear regulator would
 dissipate (12 − 1) V × IOUT, roughly 92% of the input power, so switching
 conversion is required.
 
-Frequency choice: 550 kHz (the device default) balances passive size against
+Frequency choice: 550 kHz (set by the MSEL1 pin-strap) balances passive size against
 switching loss. Higher frequency shrinks L and C but increases switching and
 gate-drive loss; lower frequency does the opposite.
 
@@ -148,7 +148,7 @@ area and radiated noise. Inner-layer signal routing keeps PMBus away from SW.
 
 - Placement follows the TI EVM: input caps at the VIN/PGND corner, inductor adjacent to the SW pins, output caps in a row toward J2.
 - Polygon pours for VIN, SW, VOUT and PGND.
-- SW copper area minimized; no vias in the SW pour; no signals under SW or BOOT on any layer.
+- SW copper area minimized; no vias in the SW pour; PMBus routed on L3, shielded from SW by the L2 ground plane.
 - Thermal pad (pad 41) with 11 × 0.2 mm vias into L2/L4 ground copper, tented on the bottom to prevent solder wicking.
 - Two PGND vias per capacitor ground pad; 45 vias total, all tented.
 - All components on top for single-sided assembly. Board 81 × 46 mm.
