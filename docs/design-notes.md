@@ -72,6 +72,7 @@ Too little inductance increases ripple current, output ripple and RMS loss; too 
 ## 4. Input and output capacitors
 
 **Input (12 V)**
+
 | Ref | Value | Role |
 |---|---|---|
 | C6, C7, C8 | 6.8 nF X7R (0603, 0603, 0402) | Lowest-ESL high-frequency decoupling, closest to PVIN/PGND |
@@ -82,6 +83,7 @@ The input loop (input caps → high-side FET → low-side FET → PGND) carries 
 fastest di/dt on the board, so its area is minimized, with C6–C8 and C2 closest to the pins.
 
 **Output (1.0 V)**
+
 | Ref | Value | Role |
 |---|---|---|
 | C10–C13, C16–C19 | 8 × 100 µF 6.3 V X5R 1206 | Low ESR/ESL output filter and transient charge reservoir |
@@ -95,6 +97,7 @@ compensation selection.
 ## 5. Configuration, feedback and support circuitry
 
 **Pin-straps (single resistor to AGND)**
+
 | Ref | Pin | Value | Setting |
 |---|---|---|---|
 | R7 | VSEL | 31.6 kΩ | VOUT = 0.50 V + 0.05 V × code 10 = 1.00 V |
@@ -109,6 +112,7 @@ compensation selection.
 a pair. R13 (0 Ω) ties GOSNS to PGND at the sense point; C22 (100 pF) filters noise.
 
 **Support circuitry**
+
 | Ref | Function |
 |---|---|
 | C9 100 nF, R1 0 Ω | Bootstrap supply for the high-side gate driver; R1 can be replaced with a few ohms to slow the SW edge |
@@ -175,7 +179,7 @@ D = VOUT / VIN = 0.0833. Period 1818 ns → on-time ≈ 152 ns (above the 20 ns 
 ### Output voltage ripple
 - Capacitive: ΔI / (8 × fsw × C) = 5.56 / (8 × 550 k × 640 µ) ≈ **2.0 mV** (assumed 640 µF effective)
 - ESR: 5.56 A × ~0.31 mΩ ≈ **1.7 mV** (assumed ~2.5 mΩ per capacitor, 8 in parallel)
-- Estimate: **~2–4 mV p-p** (excludes ESL).
+- Estimate: **≈2–4 mV p-p** (excludes ESL).
 
 ### Input capacitor RMS current
 I_Cin,rms = IOUT × √(D(1 − D)) = IOUT × 0.276 → **2.76 A @ 10 A, 5.53 A @ 20 A**
@@ -183,6 +187,7 @@ I_Cin,rms = IOUT × √(D(1 − D)) = IOUT × 0.276 → **2.76 A @ 10 A, 5.53 A 
 Input ripple ≈ IOUT × D(1 − D) / (fsw × Cin) ≈ 35 mV @ 10 A, 69 mV @ 20 A (assumed 40 µF effective ceramic).
 
 ### Losses and efficiency
+
 | Loss | Formula | 10 A | 20 A |
 |---|---|---|---|
 | HS conduction | IL,rms² × D × 4.5 mΩ | 0.038 W | 0.151 W |
@@ -191,7 +196,7 @@ Input ripple ≈ IOUT × D(1 − D) / (fsw × Cin) ≈ 35 mV @ 10 A, 69 mV @ 20 
 | Dead time | Vf × IOUT × 2 × tdt × fsw, assumed Vf = 0.7 V, tdt = 10 ns | 0.077 W | 0.154 W |
 | Inductor DCR | IL,rms² × 0.63 mΩ | 0.065 W | 0.254 W |
 | **Total counted** | | **0.40 W** | **1.16 W** |
-| **Efficiency (est.)** | POUT / (POUT + Ploss) | **~96%** | **~94.5%** |
+| **Efficiency (est.)** | POUT / (POUT + Ploss) | **≈96%** | **≈94.5%** |
 
 Excluded terms: gate-drive and controller power, Coss and reverse-recovery loss,
 inductor core/AC loss, PCB copper loss, capacitor ESR loss, and RDS(on) temperature
