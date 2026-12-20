@@ -8,7 +8,7 @@ fabrication and assembly. It is a complete, fab-ready design project covering
 high-current power delivery end to end: part selection, compensation, hand
 calculations, 4-layer layout for low noise and heat, DRC, and manufacturing outputs.
 
-![3D render of the board](docs/images/VRM_Rev1_3D_top.png)
+![3D render of the board](docs/VRM_Rev1_3D_top.png)
 <!-- TODO: add the render (see "Repository structure") -->
 
 ---
@@ -146,7 +146,7 @@ Stackup: JLC04161H-7628, ~1.6 mm, 0.21 mm prepreg between outer and inner layers
 
 | Top layer | Ground plane (L2) | 3D view |
 |---|---|---|
-| ![](docs/images/VRM_Rev1_layout_L1_top.png) | ![](docs/images/VRM_Rev1_layout_L2_gnd.png) | ![](docs/images/VRM_Rev1_3D_iso.png) |
+| ![](docs/VRM_Rev1_layout_L1_top.png) | ![](docs/VRM_Rev1_layout_L2_gnd.png) | ![](docs/VRM_Rev1_3D_iso.png) |
 <!-- TODO: add screenshots -->
 
 ---
@@ -228,7 +228,7 @@ Pass criteria I'd use: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, n
 .
 ├── README.md
 ├── hardware/
-│   └── VRM_Rev1/            Altium project (.PrjPcb, .SchDoc, .PcbDoc, libraries)
+│   └── VRM_REV1/            Altium project (.PrjPcb, .SchDoc, .PcbDoc, libraries)
 ├── fabrication/
 │   ├── VRM_Rev1_gerbers.zip Gerbers + NC drill (what was sent to JLCPCB)
 │   ├── VRM_Rev1_BOM.csv     BOM with LCSC part numbers
@@ -236,7 +236,7 @@ Pass criteria I'd use: VOUT within ±1% of 1.00 V, output ripple ≲10 mV p-p, n
 ├── docs/
 │   ├── VRM_Rev1_schematic.pdf
 │   ├── design-notes.md      Design explanations + hand calculations
-│   └── images/              3D renders and layout screenshots
+│   └── *.png                3D renders and layout screenshots
 ```
 
 Firmware and test scripts would only be added if the board is built later.
